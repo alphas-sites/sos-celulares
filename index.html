@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>SOS Celulares | Timbó SC</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins', sans-serif;
+      background:#050505;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    header{
+      min-height:100vh;
+
+      background:
+      linear-gradient(
+      rgba(0,0,0,0.75),
+      rgba(0,0,0,0.85)
+      ),
+      url('capa.jpg');
+
+      background-size:cover;
+      background-position:center;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:40px 20px;
+    }
+
+    .hero{
+      width:100%;
+      max-width:1200px;
+
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:center;
+    }
+
+    .hero-text h1{
+      font-size:75px;
+      line-height:1;
+      margin-bottom:20px;
+      text-transform:uppercase;
+    }
+
+    .hero-text h1 span{
+      color:#ef4444;
+    }
+
+    .hero-text p{
+      font-size:22px;
+      color:#d1d5db;
+      line-height:1.7;
+      margin-bottom:30px;
+    }
+
+    .buttons{
+      display:flex;
+      gap:15px;
+      flex-wrap:wrap;
+      margin-bottom:40px;
+    }
+
+    .btn{
+      padding:16px 28px;
+      border-radius:12px;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.3s;
+      display:inline-block;
+    }
+
+    .btn-red{
+      background:#ef4444;
+      color:white;
+      box-shadow:0 0 20px rgba(239,68,68,0.4);
+    }
+
+    .btn-dark{
+      border:2px solid #444;
+      color:white;
+    }
+
+    .btn:hover{
+      transform:scale(1.05);
+    }
+
+    .hero-img{
+      text-align:center;
+    }
+
+    .hero-img img{
+      width:100%;
+      max-width:500px;
+      border-radius:30px;
+      box-shadow:0 0 40px rgba(239,68,68,0.2);
+    }
+
+    nav{
+      position:sticky;
+      top:0;
+      z-index:1000;
+
+      background:#0d0d0d;
+      padding:20px;
+
+      display:flex;
+      justify-content:center;
+      gap:35px;
+
+      border-bottom:1px solid rgba(255,255,255,0.1);
+    }
+
+    nav a{
+      text-decoration:none;
+      color:white;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      color:#ef4444;
+    }
+
+    .container{
+      max-width:1200px;
+      margin:auto;
+      padding:70px 20px;
+    }
+
+    .title{
+      font-size:50px;
+      margin-bottom:40px;
+      text-transform:uppercase;
+    }
+
+    .title span{
+      color:#ef4444;
+    }
+
+    .services{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:#111111;
+      padding:35px 25px;
+      border-radius:25px;
+      text-align:center;
+      transition:0.4s;
+      border:1px solid rgba(255,255,255,0.05);
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+      border-color:#ef4444;
+    }
+
+    .card h3{
+      margin:20px 0 15px;
+      font-size:25px;
+      color:#ef4444;
+    }
+
+    .card p{
+      color:#d1d5db;
+      line-height:1.7;
+    }
+
+    .icon{
+      font-size:55px;
+    }
+
+    .about{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:center;
+      margin-top:80px;
+    }
+
+    .about img{
+      width:100%;
+      border-radius:25px;
+      box-shadow:0 0 30px rgba(0,0,0,0.4);
+    }
+
+    .about-text p{
+      color:#d1d5db;
+      line-height:1.8;
+      margin-bottom:20px;
+      font-size:18px;
+    }
+
+    .about-text ul{
+      list-style:none;
+    }
+
+    .about-text li{
+      margin-bottom:15px;
+      color:#d1d5db;
+      font-size:18px;
+    }
+
+    .gallery{
+      margin-top:70px;
+
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .gallery img{
+      width:100%;
+      height:240px;
+      object-fit:cover;
+      border-radius:20px;
+      transition:0.4s;
+    }
+
+    .gallery img:hover{
+      transform:scale(1.03);
+    }
+
+    .contact{
+      margin-top:80px;
+
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:center;
+    }
+
+    .contact-info{
+      background:#111111;
+      padding:35px;
+      border-radius:25px;
+    }
+
+    .contact-info p{
+      margin-bottom:20px;
+      font-size:18px;
+      color:#d1d5db;
+      line-height:1.7;
+    }
+
+    iframe{
+      width:100%;
+      height:400px;
+      border:none;
+      border-radius:25px;
+    }
+
+    footer{
+      background:black;
+      padding:35px;
+      text-align:center;
+      margin-top:80px;
+      border-top:1px solid rgba(255,255,255,0.1);
+    }
+
+    footer p{
+      color:#9ca3af;
+      line-height:1.7;
+    }
+
+    .whatsapp{
+      position:fixed;
+      right:20px;
+      bottom:20px;
+
+      width:70px;
+      height:70px;
+
+      border-radius:50%;
+      background:#25d366;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      text-decoration:none;
+      color:white;
+      font-size:32px;
+
+      box-shadow:0 0 20px rgba(0,0,0,0.3);
+
+      transition:0.3s;
+
+      z-index:999;
+    }
+
+    .whatsapp:hover{
+      transform:scale(1.1);
+    }
+
+    @media(max-width:900px){
+
+      .hero{
+        grid-template-columns:1fr;
+        text-align:center;
+      }
+
+      .hero-text h1{
+        font-size:50px;
+      }
+
+      .about{
+        grid-template-columns:1fr;
+      }
+
+      .contact{
+        grid-template-columns:1fr;
+      }
+
+      nav{
+        flex-wrap:wrap;
+        gap:20px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="hero">
+
+    <div class="hero-text">
+
+      <h1>
+        Assistência Técnica <span>Especializada</span>
+      </h1>
+
+      <p>
+        A melhor qualidade e o menor preço é aqui!<br>
+        Especialistas em manutenção de celulares,
+        acessórios e reparos técnicos.
+      </p>
+
+      <div class="buttons">
+
+        <a href="https://wa.me/5547997646809" class="btn btn-red">
+          📱 (47) 99764-6809
+        </a>
+
+        <a href="tel:4733084060" class="btn btn-dark">
+          ☎️ (47) 3308-4060
+        </a>
+
+      </div>
+
+    </div>
+
+    <div class="hero-img">
+      <img src="Logo.png" alt="SOS Celulares">
+    </div>
+
+  </div>
+
+</header>
+
+<nav>
+
+  <a href="#servicos">Serviços</a>
+  <a href="#sobre">Sobre</a>
+  <a href="#galeria">Galeria</a>
+  <a href="#contato">Contato</a>
+
+</nav>
+
+<div class="container">
+
+  <section id="servicos">
+
+    <h2 class="title">
+      Nossos <span>Serviços</span>
+    </h2>
+
+    <div class="services">
+
+      <div class="card">
+
+        <div class="icon">📱</div>
+
+        <h3>Troca de Tela</h3>
+
+        <p>
+          Troca de telas quebradas com máxima qualidade.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <div class="icon">🔋</div>
+
+        <h3>Troca de Bateria</h3>
+
+        <p>
+          Mais desempenho e duração para seu aparelho.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <div class="icon">⚙️</div>
+
+        <h3>Reparos Técnicos</h3>
+
+        <p>
+          Soluções rápidas e eficientes para celulares.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <div class="icon">💧</div>
+
+        <h3>Celular Molhado</h3>
+
+        <p>
+          Serviço especializado em recuperação.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <div class="icon">🎧</div>
+
+        <h3>Acessórios</h3>
+
+        <p>
+          Capas, películas, carregadores e muito mais.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="about" id="sobre">
+
+    <img src="Loja.jpg" alt="SOS Celulares">
+
+    <div class="about-text">
+
+      <h2 class="title">
+        Sobre <span>Nós</span>
+      </h2>
+
+      <p>
+        A SOS CELULARES é referência em assistência técnica
+        em Timbó - SC.
+      </p>
+
+      <p>
+        Trabalhamos com transparência, agilidade
+        e compromisso para oferecer o melhor atendimento.
+      </p>
+
+      <ul>
+
+        <li>✔ Atendimento especializado</li>
+
+        <li>✔ Peças de qualidade</li>
+
+        <li>✔ Melhor custo benefício</li>
+
+        <li>✔ Garantia nos serviços</li>
+
+      </ul>
+
+    </div>
+
+  </section>
+
+  <section id="galeria">
+
+    <h2 class="title">
+      Galeria
+    </h2>
+
+    <div class="gallery">
+
+      <img src="foto1.jpg" alt="Assistência técnica">
+
+      <img src="foto2.jpg" alt="Celular">
+
+      <img src="foto3.jpg" alt="Conserto">
+
+      <img src="foto4.jpg" alt="Loja">
+
+    </div>
+
+  </section>
+
+  <section class="contact" id="contato">
+
+    <div class="contact-info">
+
+      <h2 class="title">
+        Contato
+      </h2>
+
+      <p>
+        📱 (47) 99764-6809
+      </p>
+
+      <p>
+        ☎️ (47) 3308-4060
+      </p>
+
+      <p>
+        📍 Rua Blumenau Nº 1135<br>
+        Timbó - SC • 89120-000
+      </p>
+
+      <p>
+        🔗 wa.me/+5547997646809
+      </p>
+
+    </div>
+
+    <iframe
+      src="https://www.google.com/maps?q=Rua+Blumenau+1135+Timbo+SC&output=embed">
+    </iframe>
+
+  </section>
+
+</div>
+
+<footer>
+
+  <p>
+    © 2026 SOS CELULARES - Timbó SC<br>
+    Todos os direitos reservados.
+  </p>
+
+</footer>
+
+<a href="https://wa.me/5547997646809" class="whatsapp">
+  📱
+</a>
+
+</body>
+</html>
